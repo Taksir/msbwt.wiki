@@ -1,0 +1,105 @@
+# Installation
+
+> The original wiki's 2016 installation instructions (pip from PyPI,
+> Cython 0.x, Python 2/Cython ecosystem) no longer apply.  This fork is
+> built from a **pinned, reproducible Python-2.7 environment** and is
+> installed from locally built artifacts.
+
+## What you get
+
+The `msbwt-modern2` distribution preserves the legacy `MUS` /
+`MUSCython` import namespaces and the `msbwt` command-line interface,
+and adds the enhanced feature modules plus six console-script tools:
+
+```text
+msbwt                          legacy CLI (pp/cffq/cfpp/merge/query/massquery/
+                               compress/decompress/convert)
+msbwt-bwt-tags                 BWT-aligned tag arrays
+msbwt-lcp                      post-construction LCP
+msbwt-quality-sidecar          lossless FASTQ quality sidecar
+msbwt-remove-sources           source removal / unmerge
+msbwt-retrofit-read-provenance read-provenance retrofit
+msbwt-benchmark-index          whole-index benchmarking / backend contract
+```
+
+## Supported environment
+
+The verified reference profile is **Linux x86-64** (Ubuntu 26.04 LTS on
+WSL2 is the executed profile):
+
+| Component | Version |
+|---|---|
+| CPython | 2.7.18 (`cp27mu`/UCS4) |
+| Cython | exactly 3.0.12 (Cython 3.1+ is not supported) |
+| NumPy | 1.16.6 |
+| pysam | 0.15.4 |
+| pip / setuptools / wheel | 20.3.4 / 44.1.1 / 0.37.1 |
+| compiler | GCC 7.3.0 `x86_64-conda_cos6-linux-gnu` |
+
+This is **not** a Python-3 package.  The Python-3 track
+(`msbwt-modern3`) is a separate future project and is not part of this
+release.
+
+## Step 1 — bootstrap the pinned environment
+
+The distribution is not published on PyPI; you install it from the built
+artifacts.  First create a fresh, isolated Python-2.7 environment with
+the hash-verified bootstrap script:
+
+```bash
+bash packages/msbwt-modern2/environment/bootstrap-modern2.sh \
+  --micromamba /absolute/path/to/micromamba-2.8.1 \
+  --prefix /new/absolute/prefix
+```
+
+The script downloads and hash-verifies every conda artifact and wheel it
+installs (locks are in `packages/msbwt-modern2/environment/locks/`).
+
+## Step 2 — install the artifacts
+
+With the release artifacts built (see the release notes in the main
+repository), install with `--no-deps` into the pinned environment:
+
+```bash
+<prefix>/bin/pip install --no-deps msbwt_modern2-0.3.0-cp27-cp27mu-linux_x86_64.whl
+# or, from the source distribution (compiles the extensions in the pinned environment):
+<prefix>/bin/pip install --no-deps msbwt-modern2-0.3.0.tar.gz
+```
+
+The wheel is specific to the Python-2.7/Linux x86-64 profile
+(`cp27mu`); it is not a universal wheel.  The sdist contains the `MUS`
+sources (including the enhanced modules), all `MUSCython`
+`.pyx`/`.pxd` sources, the committed Cython-3.0.12-generated `.c`, the
+`msbwt` script, the `tools/` CLI package, and README/LICENSE/AUTHORS.
+
+## Step 3 — verify
+
+```bash
+<prefix>/bin/msbwt -V
+# -> msbwt 0.3.0 in MSBWT 0.3.0
+<prefix>/bin/python -c "import MUS, MUSCython; print(MUS.__file__)"
+<prefix>/bin/msbwt-bwt-tags --help
+```
+
+## Building from source
+
+```bash
+bash packages/msbwt-modern2/environment/build-modern2.sh \
+  --prefix /absolute/prefix --source /absolute/packages/msbwt-modern2
+```
+
+The release artifacts themselves are built with:
+
+```bash
+python setup.py sdist
+python setup.py bdist_wheel
+```
+
+## Notes
+
+- The original Python-2/Cython-0.x source tree at the repository root
+  (`MUS/`, `MUSCython/`, root `setup.py`) is kept for oracle/reference
+  work only and is not a normal installation target — use
+  `packages/msbwt-modern2/`.
+- Enhanced console scripts are installed as conventional entry points;
+  each supports `--help`.
