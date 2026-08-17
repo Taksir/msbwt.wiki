@@ -13,6 +13,13 @@ persistent multi-source provenance, per-source queries, read-level
 provenance, source removal, BWT-aligned tags, a lossless FASTQ quality
 sidecar, post-construction LCP, and a whole-index benchmarking harness.
 
+## Supported Platforms
+
+`enhanced-modern2` supports Linux/WSL and native 64-bit Windows.
+
+- **Linux / WSL2**: Full feature support across all legacy and enhanced capabilities.
+- **Native 64-bit Windows**: Supports FASTQ/msBWT construction, querying, compression/decompression, merge, provenance, source-aware queries, source removal, LCP, BWT-aligned tags, the lossless quality sidecar, and benchmarking/backend-contract functionality. (BAM preprocessing is unavailable on native Windows because the supported CPython 2.7 Windows environment has no compatible pysam distribution).
+
 ## Getting Started
 
 1. [A Multi-String Burrows-Wheeler Transform Primer](A-Multi-String-Burrows-Wheeler-Transform-Primer) — a high-level overview of what an MSBWT is and why it is useful in bioinformatics

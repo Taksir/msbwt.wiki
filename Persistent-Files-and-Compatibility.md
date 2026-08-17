@@ -72,9 +72,9 @@ reconstruction requires re-merging from the leaves.
   (`msbwt.npy`, `comp_msbwt.npy`, `about.npy`, `offsets.npy`,
   `provenance.json`, `provenance/interleaves/*.npy`, `inter0.npy`)
   are required as-is; do not delete them expecting automatic recovery.
-- **Python-2 reference profile.**  Formats are the historical
-  NumPy-based MSBWT files; the verified environment is the pinned
-  Python-2.7 profile described on the
+- **Cross-platform reference profiles.**  Formats are the historical
+  NumPy-based MSBWT files, byte-identical across Linux/WSL and native
+  64-bit Windows environments as described on the
   [Installation](Installation) page.
 
 ## Out of scope

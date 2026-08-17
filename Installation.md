@@ -22,10 +22,13 @@ msbwt-retrofit-read-provenance read-provenance retrofit
 msbwt-benchmark-index          whole-index benchmarking / backend contract
 ```
 
-## Supported environment
+## Supported platforms
 
-The verified reference profile is **Linux x86-64** (Ubuntu 26.04 LTS on
-WSL2 is the executed profile):
+`enhanced-modern2` supports **Linux/WSL** and **native 64-bit Windows**.
+
+### 1. Linux x86-64 (WSL2 / Ubuntu)
+
+The verified reference profile is:
 
 | Component | Version |
 |---|---|
@@ -35,6 +38,14 @@ WSL2 is the executed profile):
 | pysam | 0.15.4 |
 | pip / setuptools / wheel | 20.3.4 / 44.1.1 / 0.37.1 |
 | compiler | GCC 7.3.0 `x86_64-conda_cos6-linux-gnu` |
+
+### 2. Native 64-bit Windows
+
+The verified Windows profile is CPython 2.7.18 on 64-bit Windows with Microsoft Visual C++ 2008 / Windows SDK 7.0 (or pre-compiled extensions).
+
+- **Available**: FASTQ/msBWT construction, querying, compression/decompression, merge, multi-source provenance, source-aware queries, source removal, LCP, BWT-aligned tags, lossless FASTQ quality sidecar, and whole-index benchmarking / backend contract.
+- **Unavailable**: BAM preprocessing is unavailable on native Windows because the supported CPython 2.7 Windows environment has no compatible pysam distribution.
+- **Packaging**: The package specification declares `'pysam; sys_platform != "win32"'` as an environment marker, allowing standard installation on Windows without dependency conflicts or custom shims.
 
 This is **not** a Python-3 package.  The Python-3 track
 (`msbwt-modern3`) is a separate future project and is not part of this

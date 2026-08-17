@@ -75,6 +75,18 @@ do not change query semantics and do not implement a new backend.
   LCP computation, raw filesystem byte sums) under
   `packages/msbwt-modern2/evidence/` in the main repository.
 
+## Supported Platforms
+
+`enhanced-modern2` supports Linux/WSL and native 64-bit Windows.
+
+Native Windows supports FASTQ/msBWT construction, querying,
+compression/decompression, merge, provenance, source-aware queries,
+source removal, LCP, BWT-aligned tags, the lossless quality sidecar,
+and benchmarking/backend-contract functionality.
+
+BAM preprocessing is unavailable on native Windows because the supported
+CPython 2.7 Windows environment has no compatible pysam distribution.
+
 ## Not included
 
 The following are **not** part of this release and are not claimed:
