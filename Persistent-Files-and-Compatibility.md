@@ -23,6 +23,7 @@ optional       an added layer; absence does not affect legacy behavior
 | `fmIndex.npy` | derived/cache | byte-reader FM index; rebuilt by the reader (verified by the Q1 audit's cache-regeneration family) |
 | `comp_fmIndex.npy` | derived/cache | compressed-reader FM index; rebuilt on demand |
 | `comp_refIndex.npy` | derived/cache | compressed-reader reference index; rebuilt on demand |
+| `totalCounts.p` | derived/cache | per-symbol totals, stored as a pickle of a 1-D NumPy array (integers for byte indexes, float64 for RLE); rebuilt when missing.  `msbwt-modern3` loads it with a restricted reader that refuses anything but a plain numeric array, so an untrusted or tampered file is rejected with an error rather than executed; delete it to have it regenerated |
 
 ## Two-source provenance (Feature 1)
 
@@ -53,7 +54,9 @@ reconstruction requires re-merging from the leaves.
 | `quality_sidecar.json` | optional | quality-sidecar metadata (Q1) |
 | reserved tag `fastq_quality_ascii` | optional | the quality values (a tag under `bwt_tags/`); reconstructible from the original FASTQs |
 | `lcps.npy` | optional | adjacent-LCP array (Feature 11A); recomputable with `msbwt-lcp construct` |
-| `lcp.json` | optional | LCP metadata; goes with the array |
+| `lcp.json` | optional | LCP metadata; goes with the array.  A layer carried through source removal (0.5.0) adds `derived_from` and `max_read_length_exact` |
+| `reverse_companion.json` + companion `msbwt.npy` | optional, experimental | separate directory from `MUS.Bidirectional.build_reverse_companion` (0.5.0); rebuildable from the forward index |
+| `fmd_index.json` + FMD `msbwt.npy` | optional, experimental | separate directory from `build_fmd_index` (0.5.0); counts both strands; not a replacement for the forward index |
 
 ## Compatibility rules
 
@@ -81,5 +84,5 @@ reconstruction requires re-merging from the leaves.
 
 - A new compressed backend — none is implemented; the RLE format is the
   historical one.
-- Succinct LCP (11C) and LCP-preserving removal (11B) — not
-  implemented; source removal drops LCP unless explicitly handled.
+- Succinct or compressed LCP storage.  (Since 0.5.0, source removal keeps
+  the LCP layer exactly; earlier releases drop it only with `--drop-lcp`.)

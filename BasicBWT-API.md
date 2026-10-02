@@ -31,7 +31,7 @@ The pure-Python readers in `MUS.MultiStringBWT` expose the same methods
 | `getCharAtIndex(index)` | BWT column symbol at one row |
 | `getOccurrenceOfCharAtIndex(sym, index)` | occurrence/rank of `sym` up to `index` |
 | `getSequenceDollarID(strIndex, returnOffset=False)` | dollar ID (read ID) owning a row; optionally the offset within the read |
-| `recoverString(strIndex, withIndex=False)` | recover `'$' + read` for a dollar ID; with `withIndex=True` also returns the BWT row indices of the rotations |
+| `recoverString(strIndex, withIndex=False)` | recover `'$' + read` for a dollar ID (`bytes` from the `MUSCython` loader, `str` from the pure-Python `MUS` loader); with `withIndex=True` also returns the BWT row indices of the rotations |
 
 ## Example
 

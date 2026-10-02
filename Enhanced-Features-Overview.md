@@ -55,7 +55,9 @@ do not change query semantics and do not implement a new backend.
 | Source removal | Unmerge selected sources without FASTQ rebuild | `MUS.SourceRemoval` |
 | BWT-aligned tags | Arbitrary row-aligned arrays surviving merge/removal | `MUS.BWTTags` |
 | FASTQ quality sidecar | Lossless byte-exact quality, row-aligned | `MUS.QualitySidecar` |
-| LCP retrofit | Exact adjacent LCP over the final BWT | `MUS.LCP` |
+| LCP retrofit | Exact adjacent LCP over the final BWT; kept through source removal (0.5.0) | `MUS.LCP` |
+| LCP intervals and maximal repeats (0.5.0) | Repeats with per-sample, group and read support | `maximalRepeats`, `msbwt-lcp repeats` |
+| Bidirectional search, experimental (0.5.0) | Reversed-read companion (2BWT) and an FMD screen | `MUS.Bidirectional` |
 | Benchmarking/backend contract | Storage, run, structural, and query accounting | `MUS.Benchmarking`, `MUS.BackendContract` |
 
 ## Design rules
@@ -99,8 +101,9 @@ pysam distribution.
 
 The following are **not** part of this release and are not claimed:
 
-- Feature 8B (succinct extension storage);
-- Features 11B/11C (LCP-preserving removal / succinct LCP);
+- production bidirectional search (the 0.5.0 module is an experimental
+  correctness prototype), MEM/SMEM, and approximate search;
+- succinct or compressed LCP storage;
 - a new compressed backend — the benchmark layer measures the index as
   it is but implements no backend;
 - performance superiority claims — the naive u32 RLE encoding model
@@ -116,5 +119,7 @@ The following are **not** part of this release and are not claimed:
 - [BWT-Aligned Tags](BWT-Aligned-Tags)
 - [Lossless FASTQ Quality Sidecar](Lossless-FASTQ-Quality-Sidecar)
 - [LCP Retrofit](LCP-Retrofit)
+- [LCP Intervals and Maximal Repeats](LCP-Intervals-and-Maximal-Repeats)
+- [Bidirectional Search (experimental)](Bidirectional-Search-Experimental)
 - [Benchmarking and Backend Contract](Benchmarking-and-Backend-Contract)
 - [Persistent Files and Compatibility](Persistent-Files-and-Compatibility)

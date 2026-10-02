@@ -22,6 +22,8 @@
 - [BWT Tags](BWT-Aligned-Tags)
 - [FASTQ Quality](Lossless-FASTQ-Quality-Sidecar)
 - [LCP](LCP-Retrofit)
+- [Maximal Repeats](LCP-Intervals-and-Maximal-Repeats)
+- [Bidirectional (experimental)](Bidirectional-Search-Experimental)
 - [Benchmarking](Benchmarking-and-Backend-Contract)
 
 ## Reference

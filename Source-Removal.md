@@ -25,12 +25,11 @@ new index containing only the retained sources:
 msbwt-remove-sources \
     --input data/merged10 \
     --output data/merged7 \
-    --remove sample00,sample02,sample09 \
-    --drop-lcp
+    --remove sample00,sample02,sample09
 
 # keep only selected sources (equivalent selection)
 msbwt-remove-sources --input data/merged10 --output data/panel \
-    --keep sample01,sample05,sample08 --drop-lcp
+    --keep sample01,sample05,sample08
 
 # remove a named metadata group
 msbwt-remove-sources --input data/merged10 --output data/control \
@@ -38,12 +37,13 @@ msbwt-remove-sources --input data/merged10 --output data/control \
 
 # remove by metadata predicate (repeat --where for AND)
 msbwt-remove-sources --input data/merged10 --output data/ex \
-    --where cohort=control --drop-lcp
+    --where cohort=control
 ```
 
-`--drop-lcp` explicitly produces a reduced MSBWT without the LCP layer
-(LCP-preserving removal is not part of this release — see the
-[LCP Retrofit](LCP-Retrofit) page).
+An LCP layer on the input is carried into the reduced index (since
+pymsbwt 0.5.0).  `--drop-lcp` produces a reduced index without it.  In
+0.4.0 and the Python 2.7 line, removal from an LCP-enabled index needs
+`--drop-lcp`.  See [LCP Retrofit](LCP-Retrofit).
 
 ## Python API
 
@@ -53,10 +53,9 @@ from MUS.SourceRemoval import remove_sources, retain_sources
 stats = remove_sources(
     "data/merged10", "data/merged7",
     sources=["sample00", "sample02", "sample09"],
-    drop_lcp=True,
 )
 # stats: read_provenance_preserved, bwt_tags_preserved,
-#        quality_sidecar_preserved, output_bwt_rows, ...
+#        quality_sidecar_preserved, lcp_preserved, output_bwt_rows, ...
 
 stats = retain_sources("data/merged10", "data/panel", ["sample01", "sample05"])
 ```
@@ -75,8 +74,8 @@ caches are copied.
 
 - The reduced index supports the same source-aware queries, read
   provenance, tags, and quality sidecar for the retained sources.
-- The LCP layer is dropped unless you handle it explicitly (Feature 11B
-  — LCP-preserving removal — is **not** implemented).
+- The LCP layer is kept and equals a fresh LCP construction on the reduced
+  index (since 0.5.0); pass `drop_lcp=True` to leave it out.
 - The output bytes are verified against independent retained rebuilds on
   the exercised fixtures; treat byte-identity as verified for those
   shapes, not as a universal guarantee beyond what the tests prove.

@@ -48,7 +48,8 @@ reads:
 # dollar ID of the read owning a row
 dollar_id = bwt.getSequenceDollarID(row_index)
 
-# recover the read as '$' + read bytes
+# recover the read as '$' + read
+# (bytes from the MUSCython loader, str from the pure-Python MUS loader)
 seq = bwt.recoverString(dollar_id)
 
 # with the BWT row indices of each rotation

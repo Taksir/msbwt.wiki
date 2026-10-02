@@ -4,10 +4,11 @@ Welcome to the msbwt wiki — documentation for [msbwt](https://github.com/Taksi
 a maintenance fork of the original Holt/McMillan
 [`holtjma/msbwt`](https://github.com/holtjma/msbwt) project.
 
-> **Current line: `msbwt-modern3` 0.3.0 (Python 3).**  The active,
+> **Current line: `pymsbwt` (Python 3).**  The active,
 > preferred installation route is the Python 3 distribution — CPython
-> >=3.14 on Windows x86-64 and Linux x86-64, with compiled wheels and a
-> source distribution.  It provides construction from FASTA/FASTQ,
+> >=3.14, installed with `pip install pymsbwt` (prebuilt wheels for Linux
+> x86-64/ARM64, Windows x86-64 and macOS Apple silicon, plus a source
+> distribution).  It provides construction from FASTA/FASTQ,
 > byte/RLE indexes, merging with provenance, source-aware queries, read
 > provenance, source removal, BWT-aligned tags, lossless FASTQ quality
 > sidecars, LCP, benchmarking, and the full legacy `msbwt` command.
@@ -26,6 +27,8 @@ verified **enhanced source-aware features** added by this fork:
 persistent multi-source provenance, per-source queries, read-level
 provenance, source removal, BWT-aligned tags, a lossless FASTQ quality
 sidecar, post-construction LCP, and a whole-index benchmarking harness.
+Since 0.5.0: LCP kept through source removal, maximal repeats with
+per-sample support, and an experimental bidirectional-search module.
 
 ## Supported Platforms
 
@@ -60,8 +63,10 @@ For the frozen Python-2.7 line specifically:
 6. [BWT-Aligned Tags](BWT-Aligned-Tags) — arbitrary row-aligned tag arrays
 7. [Lossless FASTQ Quality Sidecar](Lossless-FASTQ-Quality-Sidecar) — byte-exact quality, row-aligned
 8. [LCP Retrofit](LCP-Retrofit) — exact post-construction LCP without a rebuild
-9. [Benchmarking and Backend Contract](Benchmarking-and-Backend-Contract) — storage, run, structural, and query accounting
-10. [Persistent Files and Compatibility](Persistent-Files-and-Compatibility) — what each on-disk file is, and what is safe to reconstruct
+9. [LCP Intervals and Maximal Repeats](LCP-Intervals-and-Maximal-Repeats) — repeats with per-sample support (0.5.0)
+10. [Bidirectional Search (experimental)](Bidirectional-Search-Experimental) — 2BWT companion and FMD screen (0.5.0)
+11. [Benchmarking and Backend Contract](Benchmarking-and-Backend-Contract) — storage, run, structural, and query accounting
+12. [Persistent Files and Compatibility](Persistent-Files-and-Compatibility) — what each on-disk file is, and what is safe to reconstruct
 
 ## References
 

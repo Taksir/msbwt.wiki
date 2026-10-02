@@ -21,6 +21,19 @@ the original package:
 Both routes support uniform-length reads (`-u`) and nonuniform reads
 (no flag), and plain or gzip-compressed FASTQ.
 
+FASTQ is read as 4-line records.  If a file ends partway through a record
+(its line count is not a multiple of 4), construction stops with
+`Truncated FASTQ input '<file>' ...` and a nonzero exit code instead of
+building from the incomplete data.  Discard the output directory and fix or
+re-transfer the input.
+
+Reads must use uppercase `A`, `C`, `G`, `N`, `T`.  Since pymsbwt 0.5.0,
+any other symbol (lowercase soft-masking such as `acgt`, IUPAC codes such
+as `R` or `Y`) stops construction with a `ValueError` naming the read,
+position and symbol.  Uppercase soft-masked input and map IUPAC codes to
+`N` before building.  Earlier releases did not check, and such input could
+hang `msbwt cffq` or corrupt memory.
+
 ## Two-step construction
 
 ```bash
@@ -107,8 +120,9 @@ documented in the legacy bug tracker in the main repository):
 - `convert` silently drops everything after the first newline of the
   input (exit 0);
 - `convert` reports an invalid symbol before the first newline as a
-  masked `TypeError: cannot concatenate 'str' and 'int' objects`
-  (exit 1).
+  masked `TypeError` (exit 1).  The message text depends on the Python
+  version: `cannot concatenate 'str' and 'int' objects` on Python 2,
+  `can only concatenate str (not "int") to str` on Python 3.
 
 ## Command summary
 

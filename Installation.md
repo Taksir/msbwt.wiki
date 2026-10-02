@@ -1,12 +1,13 @@
 # Installation
 
-> The original wiki's 2016 installation instructions (pip from PyPI,
-> Cython 0.x, Python 2/Cython ecosystem) no longer apply.  This fork is
-> installed from locally built artifacts.
+> **Quick start:** `pip install pymsbwt` (CPython 3.14 or newer).  The
+> 2016 instructions for the original package (Cython 0.x, Python 2) no
+> longer apply.
 
 ## Current line: msbwt-modern3 (Python 3, preferred)
 
-`msbwt-modern3` is the active Python 3 distribution.  It preserves the
+The Python 3 distribution is published on PyPI as **`pymsbwt`** (the source
+tree and internal name is `msbwt-modern3`).  It preserves the
 legacy `MUS` / `MUSCython` import namespaces and the full `msbwt`
 command-line interface (`cffq`, `pp`, `cfpp`, `merge`, `query`,
 `massquery`, `compress`, `decompress`, `convert`) and installs the same
@@ -18,38 +19,39 @@ six enhanced console scripts as the Python-2.7 line.
 |---|---|
 | CPython | >= 3.14 (validated on CPython 3.14) |
 | NumPy | >= 2.5, < 3 (installed automatically as the only runtime dependency) |
-| Platforms | Windows x86-64 or Linux x86-64 |
-| Building from source | a C compiler (the wheels are self-contained) |
+| Prebuilt wheels | Linux x86-64 and ARM64 (manylinux), Windows x86-64, macOS Apple silicon; CPython 3.14 only |
+| Other platforms | install from the source distribution (needs a C compiler; takes a few minutes) |
 
 **BAM/SAM input is explicitly unsupported** in this line: the legacy
 pysam-based entry points reject with an explanatory error, and pysam is
 not a dependency.  Build indexes from FASTA/FASTQ instead.
 
-### Install from a wheel
+### Install from PyPI
 
 ```bash
-pip install msbwt_modern3-0.3.0-cp314-cp314-win_amd64.whl   # Windows x86-64
-pip install msbwt_modern3-0.3.0-cp314-cp314-linux_x86_64.whl # Linux x86-64
+pip install pymsbwt
 ```
 
-The wheels are platform-specific compiled wheels; there is no macOS,
-ARM, or universal wheel.
+Use a Python 3.14 environment (`python -m venv .venv`, then activate it).  pip
+picks the matching prebuilt wheel automatically.  Each wheel is installed into a
+clean environment and exercised in CI (a small index is built from FASTQ,
+queried, compressed and decompressed); the full compatibility test suite runs on
+Linux x86-64.  If no wheel matches your platform, pip builds from the source
+distribution instead, which requires a C compiler and downloads Cython and NumPy
+as build requirements.
 
-### Install from source
+### Install from a repository checkout
 
 ```bash
-pip install msbwt_modern3-0.3.0.tar.gz
+git clone https://github.com/Taksir/msbwt
+pip install ./msbwt/packages/msbwt-modern3
 ```
-
-This regenerates all compiled extensions from the `.pyx` sources during
-the build (requires Cython 3.2.x and NumPy 2.5, which pip fetches as
-build requirements automatically).
 
 ### Verify
 
 ```bash
 msbwt -V
-# -> ...msbwt 0.3.0 in MSBWT 0.3.0
+# -> msbwt 0.4.0 in MSBWT 0.4.0
 python -c "import MUS, MUSCython; print(MUS.__file__)"
 msbwt-bwt-tags --help
 ```
