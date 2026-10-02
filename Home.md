@@ -1,9 +1,23 @@
 # msBWT Wiki
 
-Welcome to the msbwt wiki — documentation for the **enhanced-modern2**
-line of [msbwt](https://github.com/Taksir/msbwt), a maintenance fork of
-the original Holt/McMillan [`holtjma/msbwt`](https://github.com/holtjma/msbwt)
-project.
+Welcome to the msbwt wiki — documentation for [msbwt](https://github.com/Taksir/msbwt),
+a maintenance fork of the original Holt/McMillan
+[`holtjma/msbwt`](https://github.com/holtjma/msbwt) project.
+
+> **Current line: `msbwt-modern3` 0.3.0 (Python 3).**  The active,
+> preferred installation route is the Python 3 distribution — CPython
+> >=3.14 on Windows x86-64 and Linux x86-64, with compiled wheels and a
+> source distribution.  It provides construction from FASTA/FASTQ,
+> byte/RLE indexes, merging with provenance, source-aware queries, read
+> provenance, source removal, BWT-aligned tags, lossless FASTQ quality
+> sidecars, LCP, benchmarking, and the full legacy `msbwt` command.
+> BAM input is explicitly unsupported in this line.  See
+> [Installation](Installation) for the Python 3 instructions.
+>
+> The pages below were originally written for the frozen Python-2.7
+> line (`enhanced-modern2`); they remain accurate for that line unless
+> explicitly marked otherwise, and the concepts, CLI commands, file
+> formats, and enhanced feature APIs carry over to `msbwt-modern3`.
 
 This wiki covers the original multi-string Burrows–Wheeler transform
 (MSBWT) concepts and the original command-line/Python interfaces
@@ -15,10 +29,16 @@ sidecar, post-construction LCP, and a whole-index benchmarking harness.
 
 ## Supported Platforms
 
-`enhanced-modern2` supports Linux/WSL and native 64-bit Windows.
+- **`msbwt-modern3` (Python 3, current line):** Windows x86-64 and
+  Linux x86-64 with CPython >=3.14 (compiled wheels).  BAM input is
+  explicitly unsupported (pysam is not a dependency).
+- **`enhanced-modern2` (Python 2.7, frozen line):** Linux/WSL and
+  native 64-bit Windows.
+
+For the frozen Python-2.7 line specifically:
 
 - **Linux / WSL2**: Full feature support across all legacy and enhanced capabilities.
-- **Native 64-bit Windows**: Supports FASTQ/msBWT construction, querying, compression/decompression, merge, provenance, source-aware queries, source removal, LCP, BWT-aligned tags, the lossless quality sidecar, and benchmarking/backend-contract functionality. (BAM preprocessing is unavailable on native Windows because the supported CPython 2.7 Windows environment has no compatible pysam distribution).
+- **Native 64-bit Windows**: Supports FASTQ/msBWT construction, querying, compression/decompression, merge, provenance, source-aware queries, source removal, LCP, BWT-aligned tags, the lossless quality sidecar, and benchmarking/backend-contract functionality. (BAM preprocessing is unavailable on native Windows for this line because the supported CPython 2.7 Windows environment has no compatible pysam distribution).
 
 ## Getting Started
 

@@ -77,15 +77,23 @@ do not change query semantics and do not implement a new backend.
 
 ## Supported Platforms
 
-`enhanced-modern2` supports Linux/WSL and native 64-bit Windows.
+- **`msbwt-modern3` (Python 3, current line):** all features above are
+  supported on Windows x86-64 and Linux x86-64 with CPython >=3.14.
+  BAM input is explicitly unsupported in this line (pysam is not a
+  dependency).
+- **`enhanced-modern2` (Python 2.7, frozen line):** supports Linux/WSL
+  and native 64-bit Windows.
+
+For the frozen Python-2.7 line specifically:
 
 Native Windows supports FASTQ/msBWT construction, querying,
 compression/decompression, merge, provenance, source-aware queries,
 source removal, LCP, BWT-aligned tags, the lossless quality sidecar,
 and benchmarking/backend-contract functionality.
 
-BAM preprocessing is unavailable on native Windows because the supported
-CPython 2.7 Windows environment has no compatible pysam distribution.
+BAM preprocessing is unavailable on native Windows for that line
+because the supported CPython 2.7 Windows environment has no compatible
+pysam distribution.
 
 ## Not included
 

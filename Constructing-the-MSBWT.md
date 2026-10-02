@@ -1,5 +1,14 @@
 # Constructing the MSBWT
 
+> This page documents the classic construction workflow, which is
+> shared by both distribution lines.  On the current Python 3 line
+> (`msbwt-modern3`), FASTA input is available through the Python API
+> (`MUSCython.MultiStringBWTCython.createMSBWTFromFasta` for uniform
+> reads, `MUSCython.MultimergeCython.createMSBWTFromFasta` for
+> non-uniform reads), and **BAM is explicitly unsupported** (the
+> pysam-based entry points reject with an explanatory error).  The BAM
+> mention below applies to the frozen Python-2.7 line on Linux only.
+
 The `msbwt` command line builds MSBWTs from FASTQ (or FASTA/BAM through
 the Python API).  There are two construction routes, both preserved from
 the original package:

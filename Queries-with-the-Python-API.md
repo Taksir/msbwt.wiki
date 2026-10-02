@@ -120,6 +120,7 @@ Each enhanced method is documented on its wiki page:
 ## Note
 
 All example method names above are production APIs of this repository
-(`packages/msbwt-modern2/MUS/`).  Queries accept byte strings
-(`b"ACGT"` / `"ACGT"` on Python 2; `b"ACGT"` or ASCII `str` on
-Python 3 hosts used for development).
+(`packages/msbwt-modern2/MUS/` and `packages/msbwt-modern3/MUS/`).
+On the Python 3 line (`msbwt-modern3`) queries accept byte strings
+(`b"ACGT"`) or ASCII `str`; on the frozen Python-2.7 line they accept
+byte strings (`b"ACGT"` / `"ACGT"`).

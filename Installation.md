@@ -2,10 +2,79 @@
 
 > The original wiki's 2016 installation instructions (pip from PyPI,
 > Cython 0.x, Python 2/Cython ecosystem) no longer apply.  This fork is
-> built from a **pinned, reproducible Python-2.7 environment** and is
 > installed from locally built artifacts.
 
-## What you get
+## Current line: msbwt-modern3 (Python 3, preferred)
+
+`msbwt-modern3` is the active Python 3 distribution.  It preserves the
+legacy `MUS` / `MUSCython` import namespaces and the full `msbwt`
+command-line interface (`cffq`, `pp`, `cfpp`, `merge`, `query`,
+`massquery`, `compress`, `decompress`, `convert`) and installs the same
+six enhanced console scripts as the Python-2.7 line.
+
+### Requirements
+
+| Component | Requirement |
+|---|---|
+| CPython | >= 3.14 (validated on CPython 3.14) |
+| NumPy | >= 2.5, < 3 (installed automatically as the only runtime dependency) |
+| Platforms | Windows x86-64 or Linux x86-64 |
+| Building from source | a C compiler (the wheels are self-contained) |
+
+**BAM/SAM input is explicitly unsupported** in this line: the legacy
+pysam-based entry points reject with an explanatory error, and pysam is
+not a dependency.  Build indexes from FASTA/FASTQ instead.
+
+### Install from a wheel
+
+```bash
+pip install msbwt_modern3-0.3.0-cp314-cp314-win_amd64.whl   # Windows x86-64
+pip install msbwt_modern3-0.3.0-cp314-cp314-linux_x86_64.whl # Linux x86-64
+```
+
+The wheels are platform-specific compiled wheels; there is no macOS,
+ARM, or universal wheel.
+
+### Install from source
+
+```bash
+pip install msbwt_modern3-0.3.0.tar.gz
+```
+
+This regenerates all compiled extensions from the `.pyx` sources during
+the build (requires Cython 3.2.x and NumPy 2.5, which pip fetches as
+build requirements automatically).
+
+### Verify
+
+```bash
+msbwt -V
+# -> ...msbwt 0.3.0 in MSBWT 0.3.0
+python -c "import MUS, MUSCython; print(MUS.__file__)"
+msbwt-bwt-tags --help
+```
+
+### Known limitations of the current line
+
+- BAM/SAM input explicitly unsupported (see above).
+- LZW-compressed indexes cannot be created by this release, and LZW
+  round-trip behavior is unvalidated.
+- A single read longer than 2^32 bases is unsupported by the Multimerge
+  engine (total index sizes beyond 2^32 symbols are supported).
+- On a cold interpreter, import `MUSCython.MultiStringBWTCython` before
+  importing `ByteBWTCython`/`RLE_BWTCython`/`LZW_BWTCython` directly.
+- The pure-Python fallback construction/compression functions are
+  reference-only; use the compiled paths.
+
+---
+
+## Frozen line: msbwt-modern2 (Python 2.7)
+
+The `msbwt-modern2` distribution is the verified frozen Python-2.7
+line.  It is built from a **pinned, reproducible Python-2.7
+environment** and remains available unchanged.
+
+### What you get
 
 The `msbwt-modern2` distribution preserves the legacy `MUS` /
 `MUSCython` import namespaces and the `msbwt` command-line interface,
@@ -47,9 +116,9 @@ The verified Windows profile is CPython 2.7.18 on 64-bit Windows with Microsoft 
 - **Unavailable**: BAM preprocessing is unavailable on native Windows because the supported CPython 2.7 Windows environment has no compatible pysam distribution.
 - **Packaging**: The package specification declares `'pysam; sys_platform != "win32"'` as an environment marker, allowing standard installation on Windows without dependency conflicts or custom shims.
 
-This is **not** a Python-3 package.  The Python-3 track
-(`msbwt-modern3`) is a separate future project and is not part of this
-release.
+This Python-2.7 distribution is frozen; the Python-3 line
+(`msbwt-modern3`) is the current, preferred installation route (see the
+top of this page).
 
 ## Step 1 — bootstrap the pinned environment
 
